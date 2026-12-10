@@ -2,7 +2,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const FILE = path.join(__dirname, '..', 'data', 'db.json');
+const FILE = process.env.VERCEL
+  ? path.join('/tmp', 'tagback-db.json')
+  : path.join(__dirname, '..', 'data', 'db.json');
 const H = 36e5;
 
 const PLACES = [

@@ -10,6 +10,13 @@ const WEB = path.join(__dirname, '..', 'frontend');
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 
 const readBody = (req) => new Promise((res, rej) => {
+  try {
+    if (req.body !== undefined) {
+      return res(typeof req.body === 'string' ? (req.body ? JSON.parse(req.body) : {}) : (req.body || {}));
+    }
+  } catch {
+    return rej(new agent.HttpError(400, 'Invalid JSON'));
+  }
   let b = '';
   req.on('data', (c) => { b += c; if (b.length > 1e6) { req.destroy(); rej(new agent.HttpError(413, 'Body too large')); } });
   req.on('end', () => { try { res(b ? JSON.parse(b) : {}); } catch { rej(new agent.HttpError(400, 'Invalid JSON')); } });
@@ -48,7 +55,7 @@ function serveStatic(req, res, url) {
   });
 }
 
-http.createServer(async (req, res) => {
+async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   try {
     if (url.pathname.startsWith('/api/')) await api(req, res, url);
@@ -57,4 +64,10 @@ http.createServer(async (req, res) => {
     if (!(e instanceof agent.HttpError)) console.error(e);
     send(res, e.status || 500, { error: e.status ? e.message : 'Server error' });
   }
-}).listen(PORT, () => console.log(`Tagback running at http://localhost:${PORT}`));
+}
+
+if (require.main === module) {
+  http.createServer(handler).listen(PORT, () => console.log(`Tagback running at http://localhost:${PORT}`));
+}
+
+module.exports = handler;
