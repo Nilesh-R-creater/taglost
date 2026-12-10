@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tagback – AI Lost &amp; Found</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header><span class="logo">Tagback<i></i></span><span class="meta" id="stats">AI lost &amp; found</span></header>
+  <h1>Describe what you lost. An agent does the searching.</h1>
+  <p class="sub">Photos, wording, time and place are compared against every found item. The agent asks the questions only the owner can answer, notifies both sides and plans a safe handover.</p>
+
+  <div class="grid">
+    <section class="card" aria-label="Report">
+      <div class="seg" role="group" aria-label="Report type">
+        <button id="mLost" aria-pressed="true">I lost something</button>
+        <button id="mFound" aria-pressed="false">I found something</button>
+      </div>
+      <label for="who">Your name</label><input id="who" placeholder="Asha" autocomplete="name">
+      <label for="desc">What does it look like?</label>
+      <textarea id="desc" placeholder="Black leather wallet with a Fossil logo, cards inside"></textarea>
+      <label for="place">Where?</label><select id="place"></select>
+      <label for="when">When?</label><input id="when" type="datetime-local">
+      <label for="img">Photo (optional)</label><input id="img" type="file" accept="image/*">
+      <div class="prev" id="prev"><img id="pimg" alt="Preview of the uploaded photo"><span id="vis" class="chip"></span></div>
+      <div id="fx" class="hide">
+        <label for="q1">Private question about the item</label><input id="q1" placeholder="What name is on the ID card?">
+        <label for="a1">Correct answer (kept hidden from claimants)</label><input id="a1" placeholder="Ananya">
+      </div>
+      <button class="btn" id="go">Find matches</button>
+      <button class="btn alt" id="demo">Fill an example</button>
+    </section>
+
+    <section aria-live="polite">
+      <ol class="stages" id="stages"></ol>
+      <div id="out"><div class="card empty">Report an item to start the agent.</div></div>
+      <div class="card" style="margin-top:14px"><h3>Agent activity</h3><ul class="log" id="log"><li>Waiting for a report.</li></ul></div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
